@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import dayjs from "dayjs";
 import { NotionRenderer } from "@/components/notion-renderer";
 import { getAllPosts, getPostBlocksBySlug, getPostBySlug } from "@/lib/notion";
@@ -14,6 +15,25 @@ type PageProps = {
 export async function generateStaticParams() {
   const posts = await getAllPosts();
   return posts.map((post) => ({ slug: post.slug }));
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const post = await getPostBySlug(params.slug);
+  const siteName = process.env.NEXT_PUBLIC_BLOG_TITLE || "My Notion Blog";
+
+  if (!post) {
+    return { title: `文章不存在 | ${siteName}` };
+  }
+
+  return {
+    title: post.title,
+    description: post.summary || `${siteName} 的一篇文章`,
+    openGraph: {
+      title: post.title,
+      description: post.summary || `${siteName} 的一篇文章`,
+      type: "article"
+    }
+  };
 }
 
 export default async function PostPage({ params }: PageProps) {

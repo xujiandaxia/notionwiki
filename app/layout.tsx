@@ -2,21 +2,48 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
-const blogTitle = process.env.NEXT_PUBLIC_BLOG_TITLE || "My Notion Blog";
-const blogDescription = process.env.NEXT_PUBLIC_BLOG_DESCRIPTION || "A blog powered by Notion";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: blogTitle,
-    template: `%s | ${blogTitle}`
+    default: "阿饭的宝藏",
+    template: "%s"
   },
-  description: blogDescription,
+  description: "阿饭的宝藏、AI内容精选、构建系统、持续写作创作、一人公司、自由职业。",
+  applicationName: "阿饭的宝藏",
+  authors: [{ name: "阿饭的宝藏" }],
+  keywords: ["阿饭的宝藏", "AI内容精选", "构建系统", "持续写作创作", "一人公司", "自由职业"],
+  manifest: "/manifest.webmanifest",
+  icons: {
+    icon: "/img/fav.png",
+    apple: "/img/fav.png"
+  },
+  alternates: {
+    canonical: siteUrl
+  },
+  robots: {
+    index: true,
+    follow: true
+  },
   openGraph: {
-    title: blogTitle,
-    description: blogDescription,
+    title: "阿饭的宝藏",
+    description: "阿饭的宝藏、AI内容精选、构建系统、持续写作创作、一人公司、自由职业。",
     type: "website",
-    url: siteUrl
+    url: siteUrl,
+    siteName: "阿饭的宝藏",
+    locale: "zh_CN",
+    images: [
+      {
+        url: "/img/logo.svg",
+        alt: "阿饭的宝藏"
+      }
+    ]
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "阿饭的宝藏",
+    description: "阿饭的宝藏、AI内容精选、构建系统、持续写作创作、一人公司、自由职业。",
+    images: ["/img/logo.svg"]
   }
 };
 
@@ -24,7 +51,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="zh-CN">
       <body>
-        <div className="site-shell">{children}</div>
+        <h1 className="visually-hidden">阿饭的宝藏</h1>
+        {children}
       </body>
     </html>
   );
