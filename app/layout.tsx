@@ -15,8 +15,9 @@ export const metadata: Metadata = {
   keywords: ["阿饭的宝藏", "AI内容精选", "构建系统", "持续写作创作", "一人公司", "自由职业"],
   manifest: "/manifest.webmanifest",
   icons: {
-    icon: "/img/fav.png",
-    apple: "/img/fav.png"
+    icon: [{ url: "/img/fav.png?v=2", type: "image/png" }],
+    shortcut: "/img/fav.png?v=2",
+    apple: [{ url: "/img/fav.png?v=2", type: "image/png" }]
   },
   alternates: {
     canonical: siteUrl
